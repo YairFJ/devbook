@@ -1,48 +1,59 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# DevBook
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplicación web tipo red social desarrollada con Laravel. Es un proyecto personal e individual para practicar el desarrollo de una aplicación con autenticación, base de datos relacional y envío de correos.
 
-## Acerca de DevBook
+**Estado:** proyecto de aprendizaje, no terminado. Funciona en entorno local.
 
-DevBook es una red social diseñada para desarrolladores, donde los usuarios pueden conectarse y compartir conocimientos. Este proyecto demuestra el uso de Laravel para construir una aplicación robusta y escalable, aprovechando sus características más poderosas.
+## Funcionalidades
 
-### Características Clave
+- Registro, inicio de sesión y recuperación de contraseña por correo.
+- Publicaciones, comentarios y likes.
+- Solicitudes de amistad por correo electrónico: enviar, aceptar y rechazar.
+- Eliminación y reactivación de amistades.
+- Foto de perfil.
 
-- **Registro y Autenticación de Usuarios:** Permite a los usuarios registrarse y gestionar sus perfiles.
-- **Publicaciones y Comentarios:** Los usuarios pueden crear publicaciones y comentar en las publicaciones de otros.
-- **Sistema de Seguimiento:** Los usuarios pueden seguir a otros y ver sus actividades.
-- **Interfaz Amigable:** Diseñada con Tailwind CSS para una experiencia de usuario atractiva y responsiva.
+La autenticación parte de Laravel Breeze.
 
-## Aprendiendo Laravel
+## Tecnologías
 
-DevBook es un excelente proyecto para aprender Laravel y sus funcionalidades. Puedes profundizar en la documentación completa de [Laravel] o participar en el [Laravel Bootcamp] para construir aplicaciones desde cero.
+- PHP 8.2 y Laravel 11
+- MySQL
+- Blade, Tailwind CSS y Bootstrap
+- Vite
 
-Si prefieres aprender a través de videos, [Laracasts] ofrece una extensa biblioteca de tutoriales sobre Laravel y PHP moderno.
+## Instalación
 
-## Tecnologías Utilizadas
+Requisitos: PHP 8.2 o superior, Composer, Node.js y MySQL.
 
-- **Laravel Framework:** Base del proyecto para el desarrollo de la aplicación.
-- **Blade:** Motor de plantillas para renderizar HTML de manera efectiva.
-- **Tailwind CSS:** Framework CSS para un diseño atractivo y responsivo.
-- **Bootstra:** Framework CSS para estilos.
+1. Clonar el repositorio e instalar las dependencias:
 
-## Contribuciones
+   ```bash
+   git clone https://github.com/YairFJ/devbook.git
+   cd devbook
+   composer install
+   npm install
+   ```
 
-¡Las contribuciones al proyecto DevBook son bienvenidas! Consulta la [guía de contribuciones] en la documentación de Laravel para más detalles.
+2. Crear el archivo de configuración (en CMD de Windows, usar `copy` en lugar de `cp`):
 
-## Código de Conducta
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-Para mantener una comunidad inclusiva, por favor revisa y sigue el [Código de Conducta].
+3. Crear una base de datos vacía llamada `devbook` y revisar las variables `DB_*` en `.env`.
 
-## Vulnerabilidades de Seguridad
+4. Preparar la aplicación y ejecutarla:
 
-Si descubres una vulnerabilidad de seguridad en DevBook, por favor contacta a Taylor Otwell a través de [taylor@laravel.com](mailto:taylor@laravel.com). Todos los reportes serán atendidos de manera oportuna.
+   ```bash
+   php artisan migrate
+   php artisan storage:link
+   npm run build
+   php artisan serve
+   ```
 
-## Licencia
+La aplicación queda disponible en `http://127.0.0.1:8000`.
 
-DevBook es software de código abierto licenciado bajo la [licencia MIT].
+## Correos
+
+Por defecto (`MAIL_MAILER=log`) los correos no se envían: quedan en `storage/logs/laravel.log`, donde se puede copiar el enlace. Para enviarlos de verdad hay que configurar un servidor SMTP en las variables `MAIL_*`.
