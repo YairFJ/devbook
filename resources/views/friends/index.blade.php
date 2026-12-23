@@ -23,8 +23,8 @@
         <form action="{{ route('friends.store') }}" method="POST">
             @csrf
             <div class="form-group">
-                <label for="friendId">ID del Amigo</label>
-                <input type="number" class="form-control" id="friendId" name="friendId" required>
+                <label for="email">Correo de tu amigo</label>
+                <input type="email" class="form-control" id="email" name="email" required>
             </div>
             <button type="submit" class="btn btn-primary">Enviar Solicitud de Amistad</button>
         </form>
